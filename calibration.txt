@@ -1,0 +1,3 @@
+//jasmine -- look offset = 15, left_spd_off = 0.95
+//sylvie -- look offset = 4, left_spd_off = 1.05
+//max -- look offset = ?, left_spd_off = ?
