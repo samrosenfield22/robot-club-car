@@ -1,18 +1,5 @@
 /*
  * robot car go nyooommmmmmmmm
- * 
- * function reference:
- * fd()     drive forwards
- * bk()     drive backwards
- * stop()   stop driving
- * turn(x)  rotate bot x degrees
- *  turn(LEFT)  rotate 90 degrees to the left
- *  turn(RIGHT) rotate 90 degrees to the right
- * delay(x) pause for x milliseconds
- * look(x)  turn head to face in x direction
- * range()  returns the distance to an obstacle
- * 
- * 
  */
 
 
@@ -31,10 +18,6 @@
 //calibration constants -- set after building the bot
 #define LOOK_OFFSET (4)   //adjust the servo so it looks straight (0 is default)
 #define LEFT_SPD_OFF  (1) //if the bot veers right, make this number larger (1 is default)
-
-//jasmine -- look offset = 15, left_spd_off = 0.95
-//sylvie -- look offset = 4, left_spd_off = 1.05
-//max -- look offset = ?, left_spd_off = ?
 
 
 //motor control pins
@@ -88,14 +71,14 @@ void setup(){
   pinMode(pinLF,OUTPUT); // pin 4
   pinMode(pinRB,OUTPUT); // pin 7
   pinMode(pinRF,OUTPUT);  // pin 8
-  pinMode(Lpwm_pin,OUTPUT);  // pin 5 (PWM) 
-  pinMode(Rpwm_pin,OUTPUT);  // pin6(PWM) 
-  
+  pinMode(Lpwm_pin,OUTPUT);  // pin 5 (PWM)
+  pinMode(Rpwm_pin,OUTPUT);  // pin6(PWM)
+
   //DL = 0;
   //DM = 0;
   //DR = 0;
   //myservo.write(180);
-  
+
   look(AHEAD);
   set_speed(DEFAULT_SPEED);
   Serial.begin(9600);
@@ -105,94 +88,16 @@ void setup(){
 
 void loop()
 {
-  hardware_test();
+  //hardware_test();
 
-  
-  
-  //scan
-  /*look(LEFT);
-  delay(100);
-  for(int i=LEFT; i<=RIGHT; i++)
-  {
-    look(i);
-    delay(40);
-    range();
-    Serial.println();
-  }
-  while(1);*/
-  
-  /*fd();
-  delay(1000);
-  bk();
-  delay(1000);
+  fd();
+  delay(90000);
   stop();
-  while(1)
-  {
-    
-    range();
-    delay(200);
-  }*/
-
-  //turn(LEFT);
-  //while(1);
-
-  
-
-  /*fd();
-  while(range() > 150);
-  stop();
-  delay(500);
-  bk();
-  delay(500);
-  stop();
-  delay(200);
-  long deg = 360;
-  //turnL();
-  //delay(deg * DEGREES_TO_MS / 360);
-  turn(360);
-  delay(500);
-  turn(-360);
-  delay(500);
-  //stop();
-  while(1);*/
-
-  while(1)
-  {
-    fd();
-    while(range() > 100);
-    stop();
-    //look(LEFT);
-    //if(range() > 300)
-    if(sweep(LEFT) > 300)
-    {
-      turn(LEFT);
-    }
-    else if(sweep(RIGHT) > 300)
-    {
-      turn(RIGHT);
-    }
-    else
-    {
-      turn(180);
-    }
-    /*else
-    {
-      look(RIGHT);
-      if(range() > 300)
-      {
-        turn(RIGHT);
-      }
-      else
-      {
-        turn(180);
-      }
-    }*/
-    look(AHEAD);
-  }
-
-
-
+  turn(RIGHT);
   while(1);
+
+
+
 }
 
 
@@ -202,7 +107,7 @@ int sweep(int deg)
 {
   if(deg >= 90)
     deg -= 15;
-  
+
   const int sweep_range = 6;
   const int sweep_incr = 3;
 
@@ -231,11 +136,11 @@ int range(void)
     r += range_single();
   }
   r /= iters;
-  
+
   //Serial.print("range = ");
   Serial.println(r);
   //Serial.println(" mm");
-  
+
   return r;
 }
 
@@ -268,27 +173,27 @@ void set_speed(unsigned char pwm)
 }
 void fd()    //  going forward
 {
-     digitalWrite(pinRB,HIGH);  //making motor move towards right rear     
+     digitalWrite(pinRB,HIGH);  //making motor move towards right rear
      digitalWrite(pinRF,LOW);
      digitalWrite(pinLB,HIGH);  //making motor move towards left rear
      digitalWrite(pinLF,LOW);
-     
-   
+
+
 }
 void turnR()        //turning right(dual wheel)
 {
      digitalWrite(pinRB,LOW);  //making motor move towards right rear
      digitalWrite(pinRF,HIGH);
      digitalWrite(pinLB,HIGH);
-     digitalWrite(pinLF,LOW);  //making motor move towards left front 
+     digitalWrite(pinLF,LOW);  //making motor move towards left front
 }
 void turnL()         //turning left(dual wheel)
 {
      digitalWrite(pinRB,HIGH);
      digitalWrite(pinRF,LOW );   //making motor move towards right front
      digitalWrite(pinLB,LOW);   //making motor move towards left rear
-     digitalWrite(pinLF,HIGH);    
-}    
+     digitalWrite(pinLF,HIGH);
+}
 
 void turn(long deg)
 {
@@ -311,7 +216,7 @@ void stop()        //stop
      digitalWrite(pinRB,HIGH);
      digitalWrite(pinRF,HIGH);
      digitalWrite(pinLB,HIGH);
-     digitalWrite(pinLF,HIGH);    
+     digitalWrite(pinLF,HIGH);
 }
 
 void bk()         //back up
@@ -319,5 +224,5 @@ void bk()         //back up
      digitalWrite(pinRB,LOW);  // making motor move towards right rear
      digitalWrite(pinRF,HIGH);
      digitalWrite(pinLB,LOW);  // making motor move towards left rear
-     digitalWrite(pinLF,HIGH); 
+     digitalWrite(pinLF,HIGH);
 }
