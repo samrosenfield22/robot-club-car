@@ -1,11 +1,11 @@
 function reference:
 * fd()     drive forwards
 * bk()     drive backwards
+* delay(x) pause for x milliseconds
 * stop()   stop driving
 * turn(x)  rotate bot x degrees
 * 	turn(LEFT)  	rotate 90 degrees to the left
 * 	turn(RIGHT)		rotate 90 degrees to the right
 * 	turn(AROUND)	rotate 180 degrees
-* delay(x) pause for x milliseconds
-* look(x)  turn head to face in x direction
 * range()  returns the distance to an obstacle
+* look(x)  turn head to face in x direction

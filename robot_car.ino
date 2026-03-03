@@ -16,7 +16,7 @@
 //#define DEGREES_TO_MS   (2065)    //4 rev
 
 //calibration constants -- set after building the bot
-#define LOOK_OFFSET (4)   //adjust the servo so it looks straight (0 is default)
+#define LOOK_OFFSET (0)   //adjust the servo so it looks straight (0 is default)
 #define LEFT_SPD_OFF  (1) //if the bot veers right, make this number larger (1 is default)
 
 
@@ -28,10 +28,6 @@
 #define pinRB 7            //IN3
 #define pinRF 8            //IN4
 Servo myservo;
-
-//volatile int DL;
-//volatile int DM;
-//volatile int DR;
 
 
 void hardware_test(void)
@@ -74,11 +70,6 @@ void setup(){
   pinMode(Lpwm_pin,OUTPUT);  // pin 5 (PWM)
   pinMode(Rpwm_pin,OUTPUT);  // pin6(PWM)
 
-  //DL = 0;
-  //DM = 0;
-  //DR = 0;
-  //myservo.write(180);
-
   look(AHEAD);
   set_speed(DEFAULT_SPEED);
   Serial.begin(9600);
@@ -88,16 +79,15 @@ void setup(){
 
 void loop()
 {
-  //hardware_test();
-
-  fd();
-  delay(90000);
-  stop();
-  turn(RIGHT);
-  while(1);
+	//hardware_test();
 
 
+	//your code goes here!!
+	//blah blah blah
 
+
+	//leave this at the end of loop()
+	while(1);
 }
 
 
@@ -138,7 +128,7 @@ int range(void)
   r /= iters;
 
   //Serial.print("range = ");
-  Serial.println(r);
+  //Serial.println(r);
   //Serial.println(" mm");
 
   return r;
@@ -171,15 +161,15 @@ void set_speed(unsigned char pwm)
   analogWrite(Lpwm_pin, pwm * LEFT_SPD_OFF);
   analogWrite(Rpwm_pin, pwm);
 }
+
 void fd()    //  going forward
 {
      digitalWrite(pinRB,HIGH);  //making motor move towards right rear
      digitalWrite(pinRF,LOW);
      digitalWrite(pinLB,HIGH);  //making motor move towards left rear
      digitalWrite(pinLF,LOW);
-
-
 }
+
 void turnR()        //turning right(dual wheel)
 {
      digitalWrite(pinRB,LOW);  //making motor move towards right rear
@@ -187,6 +177,7 @@ void turnR()        //turning right(dual wheel)
      digitalWrite(pinLB,HIGH);
      digitalWrite(pinLF,LOW);  //making motor move towards left front
 }
+
 void turnL()         //turning left(dual wheel)
 {
      digitalWrite(pinRB,HIGH);
