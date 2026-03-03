@@ -21,15 +21,57 @@
 
 
 //motor control pins
-#define Lpwm_pin  5     //ENA
-#define Rpwm_pin  6    //ENB
-#define pinLB 2             //IN1
-#define pinLF 4             //IN2
-#define pinRB 7            //IN3
-#define pinRF 8            //IN4
+#define Lpwm_pin  5		//ENA
+#define Rpwm_pin  6		//ENB
+#define pinLB 2			//IN1
+#define pinLF 4			//IN2
+#define pinRB 7			//IN3
+#define pinRF 8			//IN4
 Servo myservo;
 
 
+void setup()
+{
+  myservo.attach(A2);
+  pinMode(A1, OUTPUT);
+  pinMode(A0, INPUT);
+  pinMode(pinLB, OUTPUT); // /pin 2
+  pinMode(pinLF, OUTPUT); // pin 4
+  pinMode(pinRB, OUTPUT); // pin 7
+  pinMode(pinRF, OUTPUT);  // pin 8
+  pinMode(Lpwm_pin, OUTPUT);  // pin 5 (PWM)
+  pinMode(Rpwm_pin, OUTPUT);  // pin6(PWM)
+
+  look(AHEAD);
+  set_speed(DEFAULT_SPEED);
+  Serial.begin(9600);
+
+  delay(500);
+
+  //uncomment this if testing hardware on a newly built bot
+  //this will stop execution after running
+  //hardware_test();
+}
+
+void loop()
+{
+	//your code goes here!!
+	//blah blah blah
+
+
+	//leave this at the end of loop()
+	while(1);
+}
+
+
+//////////////////////////////////////////////////////
+
+/*
+expected behavior:
+wheels go forward, then wheels go backwards, then eyes look
+left, then right, then center, then wheels run forward continuously
+until the ultrasonic is blocked
+*/
 void hardware_test(void)
 {
   //test wheels
@@ -58,41 +100,6 @@ void hardware_test(void)
   while(1);
 }
 
-
-void setup(){
-   myservo.attach(A2);
-  pinMode(A1, OUTPUT);
-  pinMode(A0, INPUT);
-  pinMode(pinLB,OUTPUT); // /pin 2
-  pinMode(pinLF,OUTPUT); // pin 4
-  pinMode(pinRB,OUTPUT); // pin 7
-  pinMode(pinRF,OUTPUT);  // pin 8
-  pinMode(Lpwm_pin,OUTPUT);  // pin 5 (PWM)
-  pinMode(Rpwm_pin,OUTPUT);  // pin6(PWM)
-
-  look(AHEAD);
-  set_speed(DEFAULT_SPEED);
-  Serial.begin(9600);
-
-  delay(500);
-}
-
-void loop()
-{
-	//hardware_test();
-
-
-	//your code goes here!!
-	//blah blah blah
-
-
-	//leave this at the end of loop()
-	while(1);
-}
-
-
-
-
 int sweep(int deg)
 {
   if(deg >= 90)
@@ -113,9 +120,6 @@ int sweep(int deg)
   }
   return r_min;
 }
-
-///////////////////////////////////////////
-
 
 int range(void)
 {
